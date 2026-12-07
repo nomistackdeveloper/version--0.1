@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Password Generator — OryoHub</title>
   <meta name="description" content="Generate strong, random passwords and passphrases locally in your browser with custom length, character rules, and strength meter on OryoHub." />
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,64 +65,199 @@
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
       transition: transform 0.15s ease;
     }
+
+    /* OryoHub Shared Header & Footer Styles */
+    .oryo-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dark .site-header {
+      background-color: rgba(15, 23, 42, 0.94);
+      border-bottom-color: #1e293b;
+    }
+
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      display: block;
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .dark .nav-link {
+      color: #cbd5e1;
+    }
+
+    .nav-link:hover {
+      color: #2563eb;
+    }
+
+    .dark .nav-link:hover {
+      color: #60a5fa;
+    }
+
+    .site-footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 28px 0;
+      margin-top: 40px;
+    }
+
+    .dark .site-footer {
+      background-color: #0f172a;
+      border-top-color: #1e293b;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .dark .footer-links {
+      color: #94a3b8;
+    }
+
+    .footer-links a:hover {
+      color: #2563eb;
+    }
+
+    .dark .footer-links a:hover {
+      color: #60a5fa;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
   </style>
-  
+
+  <!-- Google Tag Manager / Analytics -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   </script>
+
+  <!-- Google AdSense Script (Uncomment when applying/activating and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
+  -->
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Sticky OryoHub Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Home Link -->
-      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img
-            src="../../assets/images/icon.svg"
-            alt="OryoHub Logo"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="oryoGradPwd" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="50%" stop-color="#2563eb"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradPwd)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
-            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
-          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Password Generator</span>
-        </div>
+  <!-- Top Navigation Bar (Matching index.html) -->
+  <header class="site-header">
+    <div class="oryo-container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo-img"
+          width="160"
+          height="44"
+          decoding="async"
+        />
       </a>
 
-      <!-- Right Navigation & Theme Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="../../index.html#tools-section" class="nav-link">All Tools</a>
+        <a href="../../index.html#tools-section" class="nav-link">Calculators</a>
+        <a href="../../index.html#tools-section" class="nav-link">Converters</a>
+        <a href="../../index.html#tools-section" class="nav-link">Generators</a>
+        <a href="../../index.html#tools-section" class="nav-link">Checkers</a>
+        <a href="../../pages/about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
         <a
-          href="https://oryohub.com"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+          href="../../index.html"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>All Tools</span>
+          All Tools
         </a>
 
         <button
           id="themeToggleBtn"
           type="button"
           aria-label="Toggle dark or light theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
         >
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -149,6 +285,24 @@
         Create strong, cryptographically random passwords locally in your browser — nothing is ever sent over the network.
       </p>
     </div>
+
+    <!-- AdSense Portion 1: Top Banner Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored banner" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="1111111111"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
 
     <!-- Generated Password Output Card -->
     <section aria-label="Generated password output" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
@@ -297,23 +451,61 @@
         </div>
       </section>
     </div>
+
+    <!-- AdSense Portion 2: Lower Content Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored placement" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="2222222222"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
   </main>
 
-  <!-- OryoHub Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex items-center gap-2">
-        <span>Part of</span>
-        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
-        <span>• Free Browser Utilities</span>
-      </div>
-      <span>Uses Web Crypto API (`crypto.getRandomValues`).</span>
+  <!-- Footer (Matching index.html) -->
+  <footer class="site-footer">
+    <div class="oryo-container footer-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="footer-logo-img"
+          width="140"
+          height="40"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="../../pages/about.html">About Us</a>
+        <a href="../../pages/contact.html">Contact</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+      </nav>
+
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> OryoHub.com. All rights reserved.
+      </p>
     </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
+
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
 
       const CHAR_SETS = {
         upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -417,7 +609,6 @@
       function generateSinglePassword(len) {
         const pools = getActivePools();
         if (!pools.length) {
-          // Fallback to lowercase so user always gets a usable password
           const fallback = filterChars(CHAR_SETS.lower) || 'abcdefghijkmnpqrstuvwxyz';
           let out = '';
           for (let i = 0; i < len; i++) {
@@ -429,7 +620,6 @@
         const combined = pools.join('');
         const chars = [];
 
-        // Guarantee at least one character from each enabled set when length permits
         for (let i = 0; i < pools.length && chars.length < len; i++) {
           chars.push(pools[i][randomInt(pools[i].length)]);
         }
@@ -438,7 +628,6 @@
           chars.push(combined[randomInt(combined.length)]);
         }
 
-        // Fisher-Yates shuffle
         for (let i = chars.length - 1; i > 0; i--) {
           const j = randomInt(i + 1);
           const tmp = chars[i];
@@ -558,7 +747,6 @@
         }
       }
 
-      // Bind Events
       el.themeToggleBtn.addEventListener('click', toggleTheme);
       el.regenerateBtn.addEventListener('click', generateAndRender);
       el.refreshBatchBtn.addEventListener('click', renderBatchPasswords);
