@@ -144,10 +144,11 @@
       color: #60a5fa;
     }
 
+    /* Footer: Copyright on Left, Links & Logo on Right */
     .site-footer {
       background-color: #ffffff;
       border-top: 1px solid #e2e8f0;
-      padding: 28px 0;
+      padding: 20px 0;
       margin-top: 40px;
     }
 
@@ -158,26 +159,36 @@
 
     .footer-inner {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      text-align: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .footer-logo-img {
-      display: block;
-      height: 36px;
-      width: auto;
-      object-fit: contain;
+    .footer-copy {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #64748b;
+      text-align: left;
+    }
+
+    .dark .footer-copy {
+      color: #94a3b8;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 0.88rem;
       font-weight: 500;
       color: #475569;
@@ -195,10 +206,17 @@
       color: #60a5fa;
     }
 
-    .footer-copy {
-      margin: 0;
-      font-size: 0.82rem;
-      color: #64748b;
+    .footer-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
+        flex-wrap: wrap;
+      }
     }
   </style>
 
@@ -471,30 +489,32 @@
     -->
   </main>
 
-  <!-- Footer (Matching index.html) -->
+  <!-- Footer: Copyright on Left, Page Links & Logo on Right -->
   <footer class="site-footer">
     <div class="oryo-container footer-inner">
-      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
-        <img
-          src="../../assets/images/logo.png"
-          alt="OryoHub Logo"
-          class="footer-logo-img"
-          width="140"
-          height="40"
-          decoding="async"
-        />
-      </a>
-
-      <nav class="footer-links" aria-label="Footer Links">
-        <a href="../../pages/about.html">About Us</a>
-        <a href="../../pages/contact.html">Contact</a>
-        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
-        <a href="../../pages/terms.html">Terms of Service</a>
-      </nav>
-
       <p class="footer-copy">
         &copy; <span id="year">2026</span> OryoHub.com. All rights reserved.
       </p>
+
+      <div class="footer-right">
+        <nav class="footer-links" aria-label="Footer Links">
+          <a href="../../pages/about.html">About Us</a>
+          <a href="../../pages/contact.html">Contact</a>
+          <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+          <a href="../../pages/terms.html">Terms of Service</a>
+        </nav>
+
+        <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+          <img
+            src="../../assets/images/logo.png"
+            alt="OryoHub Logo"
+            class="footer-logo-img"
+            width="140"
+            height="40"
+            decoding="async"
+          />
+        </a>
+      </div>
     </div>
   </footer>
 
