@@ -9,6 +9,23 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.png" />
 
   <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
     *,
     *::before,
     *::after {
@@ -22,14 +39,19 @@
       display: flex;
       flex-direction: column;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     a {
@@ -42,28 +64,30 @@
       font-family: inherit;
     }
 
+    .container,
     .oryo-container {
       width: 100%;
-      max-width: 1200px;
+      max-width: var(--container-max);
       margin-inline: auto;
       padding-inline: 16px;
     }
 
-    /* Sticky Header */
+    /* Sticky Header matching OryoHub */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .header-inner {
-      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+      min-height: var(--header-height);
       padding-block: 8px;
     }
 
@@ -73,49 +97,60 @@
       flex-shrink: 0;
     }
 
-    .brand-logo-img {
-      display: block;
-      height: 40px;
-      width: auto;
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
       object-fit: contain;
+      object-position: left center;
     }
 
-    .desktop-nav {
-      display: none;
+    .header-actions {
+      display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 10px;
     }
 
-    @media (min-width: 860px) {
-      .desktop-nav {
-        display: flex;
-      }
-    }
-
-    .nav-link {
-      font-size: 0.9rem;
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
       font-weight: 600;
-      color: #334155;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    .nav-link:hover {
-      color: #1d4ed8;
-    }
-
-    .all-tools-btn {
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      color: #334155;
-      white-space: nowrap;
-    }
-
-    .all-tools-btn:hover {
-      background-color: #f1f5f9;
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
     }
 
     /* Main Content */
@@ -479,69 +514,88 @@
       border-color: #1d4ed8;
     }
 
-    /* Footer: Logo on Left, Links & Copyright on Right */
+    /* Shared Single-Row Footer matching OryoHub */
     .site-footer {
-      background-color: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      padding: 20px 0;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
       margin-top: 40px;
     }
 
     .footer-inner {
       display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    .footer-right {
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #334155;
+    .footer-nav::-webkit-scrollbar {
+      display: none;
     }
 
-    .footer-links a:hover {
-      color: #1d4ed8;
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
     }
 
     .footer-copy {
       margin: 0;
-      font-size: 0.85rem;
-      color: #475569;
-      text-align: right;
+      font-size: 0.875rem;
+      color: var(--text-muted);
     }
 
-    .footer-logo-img {
-      display: block;
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    @media (max-width: 768px) {
-      .footer-inner {
-        flex-wrap: wrap;
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
       }
 
-      .footer-right {
-        justify-content: flex-start;
+      .header-badge {
+        display: none;
       }
 
-      .footer-copy {
-        text-align: left;
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
       }
     }
   </style>
@@ -566,32 +620,27 @@
 </head>
 <body>
 
-  <!-- Top Navigation Bar (Matching index.html) -->
-  <header class="site-header">
-    <div class="oryo-container header-inner">
+  <!-- Clean Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
       <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
         <img
           src="../../assets/images/logo.png"
           alt="OryoHub Logo"
-          class="brand-logo-img"
-          width="160"
+          class="brand-logo"
+          width="170"
           height="44"
           fetchpriority="high"
-          decoding="sync"
+          decoding="async"
         />
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="../../index.html#tools-section" class="nav-link">All Tools</a>
-        <a href="../../index.html#tools-section" class="nav-link">Calculators</a>
-        <a href="../../index.html#tools-section" class="nav-link">Converters</a>
-        <a href="../../index.html#tools-section" class="nav-link">Generators</a>
-        <a href="../../index.html#tools-section" class="nav-link">Checkers</a>
-        <a href="../../pages/about.html" class="nav-link">About</a>
-      </nav>
-
-      <div class="action-group">
-        <a href="../../index.html" class="all-tools-btn">All Tools</a>
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
       </div>
     </div>
   </header>
@@ -770,32 +819,31 @@
     -->
   </main>
 
-  <!-- Footer: Logo on Left, Page Links & Copyright on Right -->
+  <!-- Shared Single-Row Footer -->
   <footer class="site-footer">
-    <div class="oryo-container footer-inner">
-      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+    <div class="container footer-inner">
+      <div class="footer-brand">
         <img
-          src="../../assets/images/logo.png"
-          alt="OryoHub Logo"
-          class="footer-logo-img"
-          width="140"
-          height="40"
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
           decoding="async"
         />
-      </a>
-
-      <div class="footer-right">
-        <nav class="footer-links" aria-label="Footer Links">
-          <a href="../../pages/about.html">About Us</a>
-          <a href="../../pages/contact.html">Contact</a>
-          <a href="../../pages/privacy-policy.html">Privacy Policy</a>
-          <a href="../../pages/terms.html">Terms of Service</a>
-        </nav>
-
-        <p class="footer-copy">
-          &copy; <span id="year">2026</span> OryoHub.com. All rights reserved.
-        </p>
+        <span>OryoHub</span>
       </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
     </div>
   </footer>
 
@@ -803,7 +851,7 @@
     (function () {
       'use strict';
 
-      const yearEl = document.getElementById('year');
+      const yearEl = document.getElementById('currentYear');
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
