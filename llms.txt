@@ -1,0 +1,39 @@
+# OryoHub
+
+> Free browser-based utility tools running client-side where possible.
+
+## Core Pages
+- [Home](https://oryohub.com/): Main directory of browser utilities.
+- [About](https://oryohub.com/pages/about.html): Project overview and mission.
+- [Contact](https://oryohub.com/pages/contact.html): Support and feedback.
+- [Privacy Policy](https://oryohub.com/pages/privacy-policy.html): Data handling details.
+- [Terms](https://oryohub.com/pages/terms.html): Terms of use.
+
+## Tools
+- [Age Calculator](https://oryohub.com/tools/age-calculator/): Calculate exact age and milestones.
+- [AI Caption Builder](https://oryohub.com/tools/ai-caption-builder/): Draft social captions.
+- [AI Resume Builder](https://oryohub.com/tools/ai-resume-builder/): Build structured resumes.
+- [BMI Calculator](https://oryohub.com/tools/bmi-calculator/): Compute body mass index.
+- [Currency Converter](https://oryohub.com/tools/currency-converter/): Convert currencies.
+- [Grammar Checker](https://oryohub.com/tools/grammar-checker/): Review text grammar.
+- [Image Compressor](https://oryohub.com/tools/image-compressor/): Reduce image file sizes.
+- [Image to PDF](https://oryohub.com/tools/image-to-pdf/): Combine images into a PDF.
+- [Invoice Generator](https://oryohub.com/tools/invoice-generator/): Create itemized invoices.
+- [Loan Calculator](https://oryohub.com/tools/loan-calculator/): Estimate loan payments.
+- [Name Generator](https://oryohub.com/tools/name-generator/): Generate naming ideas.
+- [Password Generator](https://oryohub.com/tools/password-generator/): Generate strong passwords.
+- [PDF Editor](https://oryohub.com/tools/pdf-editor/): Edit PDF documents.
+- [PDF to Word](https://oryohub.com/tools/pdf-to-word/): Convert PDFs to editable documents.
+- [Plagiarism Checker](https://oryohub.com/tools/plagiarism-checker/): Check text similarity.
+- [PNG to SVG Vectorizer](https://oryohub.com/tools/png-to-svg-vectorizer/): Trace raster PNGs to SVG.
+- [QR Code Generator](https://oryohub.com/tools/qr-code-generator/): Create QR codes.
+- [Salary Calculator](https://oryohub.com/tools/salary-calculator/): Estimate take-home pay.
+- [Unit Converter](https://oryohub.com/tools/unit-converter/): Convert measurement units.
+- [Video Compressor](https://oryohub.com/tools/video-compressor/): Compress video files.
+- [Website Speed Checker](https://oryohub.com/tools/website-speed-checker/): Inspect page performance.
+- [Word Editor](https://oryohub.com/tools/word-editor/): Edit document text.
+- [XLSX Editor](https://oryohub.com/tools/xlsx-editor/): Edit spreadsheet data.
+- [YouTube Thumbnail Downloader](https://oryohub.com/tools/youtube-thumbnail-downloader/): Fetch video thumbnails.
+
+## Extended Reference
+- [Full Tool Index](https://oryohub.com/llms-full.txt): Expanded descriptions and routes.
