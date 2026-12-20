@@ -6,6 +6,26 @@
   "use strict";
 
   const TOOLS = [
+   {
+      name: "Currency Converter",
+      category: "converter",
+      categoryLabel: "Converter",
+      desc: "Convert between global currencies including USD, EUR, GBP, PKR, and INR.",
+      url: "tools/currency-converter/",
+      icon: "arrow-left-right",
+      color: "bg-green-50 text-green-600",
+      tags: "exchange rate money forex usd eur pkr"
+    },
+   {
+      name: "Website Speed Checker",
+      category: "checker",
+      categoryLabel: "Checker",
+      desc: "Analyze webpage load performance, response time, and optimization tips.",
+      url: "tools/website-speed-checker/",
+      icon: "gauge",
+      color: "bg-red-50 text-red-600",
+      tags: "seo performance page load test url"
+    },
     {
       name: "Image to PDF",
       category: "converter",
@@ -75,16 +95,6 @@
       icon: "file-text",
       color: "bg-sky-50 text-sky-600",
       tags: "docx doc extract text pdf converter"
-    },
-    {
-      name: "Currency Converter",
-      category: "converter",
-      categoryLabel: "Converter",
-      desc: "Convert between global currencies including USD, EUR, GBP, PKR, and INR.",
-      url: "tools/currency-converter/",
-      icon: "arrow-left-right",
-      color: "bg-green-50 text-green-600",
-      tags: "exchange rate money forex usd eur pkr"
     },
     {
       name: "Word Editor & Converter",
@@ -165,16 +175,6 @@
       icon: "spell-check",
       color: "bg-lime-50 text-lime-600",
       tags: "spelling punctuation writing proofread english"
-    },
-    {
-      name: "Website Speed Checker",
-      category: "checker",
-      categoryLabel: "Checker",
-      desc: "Analyze webpage load performance, response time, and optimization tips.",
-      url: "tools/website-speed-checker/",
-      icon: "gauge",
-      color: "bg-red-50 text-red-600",
-      tags: "seo performance page load test url"
     },
     {
       name: "YouTube Thumbnail Downloader",
