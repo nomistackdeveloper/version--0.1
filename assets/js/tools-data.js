@@ -7,10 +7,10 @@
 
   const TOOLS = [
    {
-      name: "Currency Converter",
+      name: "Currency Converter Calcolator",
       category: "converter",
       categoryLabel: "Converter",
-      desc: "Convert between global currencies including USD, EUR, GBP, PKR, and INR.",
+      desc: "Convert USD, EUR, GBP, PKR & 160+ world currencies instantly with live mid-market exchange rates. Free money converter online, no signup needed.",
       url: "tools/currency-converter/",
       icon: "arrow-left-right",
       color: "bg-green-50 text-green-600",
