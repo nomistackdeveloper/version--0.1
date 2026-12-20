@@ -16,15 +16,15 @@
       color: "bg-green-50 text-green-600",
       tags: "exchange rate money forex usd eur pkr"
     },
-   {
+    {
       name: "Website Speed Checker",
       category: "checker",
       categoryLabel: "Checker",
-      desc: "Analyze webpage load performance, response time, and optimization tips.",
+      desc: "Analyze webpage load performance, response time, Core Web Vitals estimates, and optimization tips locally in your browser.",
       url: "tools/website-speed-checker/",
       icon: "gauge",
       color: "bg-red-50 text-red-600",
-      tags: "seo performance page load test url"
+      tags: "seo performance page load test url core web vitals lcp inp cls"
     },
     {
       name: "Image to PDF",
