@@ -6,15 +6,15 @@
   "use strict";
 
   const TOOLS = [
-   {
-      name: "Currency Converter Calcolator",
+     {
+      name: "Currency Converter Calculator",
       category: "converter",
       categoryLabel: "Converter",
-      desc: "Convert USD, EUR, GBP, PKR & 160+ world currencies instantly with live mid-market exchange rates. Free money converter online, no signup needed.",
+      desc: "Convert USD, EUR, GBP, JPY, CAD, AUD & 160+ world currencies instantly with mid-market exchange rates. Free money converter online with offline caching and no sign-up.",
       url: "tools/currency-converter/",
       icon: "arrow-left-right",
       color: "bg-green-50 text-green-600",
-      tags: "exchange rate money forex usd eur pkr"
+      tags: "currency converter calculator money converter online exchange rate forex usd eur gbp jpy cad aud bnb"
     },
     {
       name: "Website Speed Checker",
